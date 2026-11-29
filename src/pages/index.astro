@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { works, kindLabel } from '../data/projects';
+import '../styles/global.css';
+
+const posts = (await getCollection('posts')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 5);
+const feature = works.find((w) => w.feature) ?? works[0];
+const rest = works.filter((w) => w !== feature);
+---
+
+<Base title="做点好玩的东西，记下来" description="个人博客与作品集 —— 网站 / 工具 / 小程序 / App">
+  <section class="hero">
+    <h1>做点<span class="hl">好玩</span>的东西，<br />记下来。</h1>
+    <p>
+      我是花脸猴。这里汇集我做过的网站、工具、小程序和 App，
+      也写一些造物过程中的笔记与思考。
+    </p>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>作品</h2>
+      <a class="more" href="/works/">全部 →</a>
+    </div>
+    <ul class="bento">
+      {feature && (
+        <li class="item feature">
+          <a class="work-card feature" href={feature.url ?? '/works/'} target={feature.url ? '_blank' : undefined} rel={feature.url ? 'noopener' : undefined}>
+            <span class="name">{feature.name} <span class="tag t-{feature.kind}">{kindLabel[feature.kind]}</span></span>
+            <p class="desc">{feature.desc}</p>
+          </a>
+        </li>
+      )}
+      {rest.map((w) => (
+        <li class="item">
+          <a class="work-card" href={w.url ?? '/works/'} target={w.url ? '_blank' : undefined} rel={w.url ? 'noopener' : undefined}>
+            <span class="name">{w.name} <span class="tag t-{w.kind}">{kindLabel[w.kind]}</span></span>
+            <p class="desc">{w.desc}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>最新文章</h2>
+      <a class="more" href="/posts/">全部 →</a>
+    </div>
+    <ul class="post-list">
+      {posts.map((p) => (
+        <li>
+          <time datetime={p.data.date.toISOString().slice(0, 10)}>{p.data.date.toISOString().slice(0, 10)}</time>
+          <div>
+            <a href={`/posts/${p.id}/`}>{p.data.title}</a>
+            {p.data.description && <span class="summary">{p.data.description}</span>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

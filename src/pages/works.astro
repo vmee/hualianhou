@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { works, kindLabel } from '../data/projects';
+import '../styles/global.css';
+
+const order = { web: 0, tool: 1, miniapp: 2, app: 3 } as const;
+const sorted = [...works].sort((a, b) => order[a.kind] - order[b.kind]);
+---
+
+<Base title="作品" description="花脸猴的作品集：网站 / 工具 / 小程序 / App">
+  <section class="page-title">
+    <h1>作品</h1>
+    <p>做过的网站、工具、小程序和 App。⌛ 清单陆续补充中。</p>
+  </section>
+
+  <ul class="bento" style="margin-top: 2rem;">
+    {sorted.map((w) => (
+      <li class="item">
+        <a class="work-card" href={w.url ?? '#'} target={w.url ? '_blank' : undefined} rel={w.url ? 'noopener' : undefined}>
+          <span class="name">{w.name} <span class="tag t-{w.kind}">{kindLabel[w.kind]}</span></span>
+          <p class="desc">{w.desc}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>

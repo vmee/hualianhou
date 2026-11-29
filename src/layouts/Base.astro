@@ -1,0 +1,48 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = '个人博客与作品集 - 网站 / 工具 / 小程序 / App' } = Astro.props;
+---
+
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title} · 花脸猴</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="花脸猴" href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="inner">
+        <a class="brand" href="/">
+          <span class="logo">🐒</span>
+          <span>花脸猴</span>
+        </a>
+        <nav class="site-nav">
+          <a href="/works/" aria-current={Astro.url.pathname.startsWith('/works') ? 'page' : undefined}>作品</a>
+          <a href="/posts/" aria-current={Astro.url.pathname.startsWith('/posts') ? 'page' : undefined}>文章</a>
+          <a href="/about/" aria-current={Astro.url.pathname.startsWith('/about') ? 'page' : undefined}>关于</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <a href="/rss.xml">RSS</a> ·
+        <a href="https://github.com/vmee/hualianhou" target="_blank" rel="noopener">GitHub</a>
+      </p>
+      <p>© {new Date().getFullYear()} 花脸猴 · 鲁ICP备2024064955号-1</p>
+    </footer>
+  </body>
+</html>

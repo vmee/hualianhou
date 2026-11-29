@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import '../../styles/global.css';
+
+const posts = (await getCollection('posts')).sort((a, b) => +b.data.date - +a.data.date);
+---
+
+<Base title="文章" description="花脸猴的博客文章">
+  <section class="page-title">
+    <h1>文章</h1>
+    <p>造物笔记与随想。</p>
+  </section>
+
+  <ul class="post-list" style="margin-top: 1.5rem;">
+    {posts.map((p) => (
+      <li>
+        <time datetime={p.data.date.toISOString().slice(0, 10)}>{p.data.date.toISOString().slice(0, 10)}</time>
+        <div>
+          <a href={`/posts/${p.id}/`}>{p.data.title}</a>
+          {p.data.description && <span class="summary">{p.data.description}</span>}
+        </div>
+      </li>
+    ))}
+  </ul>
+</Base>
